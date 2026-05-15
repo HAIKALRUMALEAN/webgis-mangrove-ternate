@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peta Sebaran Hutan Mangrove – Kota Ternate</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="title-block">
+      <h1>Peta Sebaran Hutan Mangrove</h1>
+      <p>Kota Ternate &mdash; Maluku Utara, Indonesia</p>
+    </div>
+    <div class="badge-group">
+      <div class="badge">Total Luas <span>±14,65 Ha</span></div>
+      <div class="badge">Lokasi <span id="total-count">9</span></div>
+    </div>
+  </header>
+
+  <!-- ── MAIN LAYOUT ── -->
+  <div class="main">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="🔍 Cari lokasi mangrove..." />
+      </div>
+
+      <!-- Filter -->
+      <div class="sidebar-section">
+        <h3>Filter Kondisi</h3>
+        <button class="filter-btn active" data-filter="all" onclick="filterBy('all', this)">
+          <span class="dot dot-all"></span> Semua Lokasi
+        </button>
+        <button class="filter-btn" data-filter="Baik" onclick="filterBy('Baik', this)">
+          <span class="dot dot-baik"></span> Kondisi Baik
+        </button>
+        <button class="filter-btn" data-filter="Rusak" onclick="filterBy('Rusak', this)">
+          <span class="dot dot-rusak"></span> Kondisi Rusak
+        </button>
+        <button class="filter-btn" data-filter="Rehabilitasi" onclick="filterBy('Rehabilitasi', this)">
+          <span class="dot dot-rehab"></span> Rehabilitasi
+        </button>
+      </div>
+
+      <!-- Legenda -->
+      <div class="sidebar-section">
+        <h3>Legenda</h3>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#2e8b5f;"></div>
+          Kondisi Baik
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#c0392b;"></div>
+          Kondisi Rusak / Kritis
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#e67e22;"></div>
+          Dalam Rehabilitasi
+        </div>
+        <div class="legend-item" style="margin-top:6px;">
+          <div class="legend-circle"></div>
+          Estimasi area tutupan
+        </div>
+      </div>
+
+      <!-- Daftar Lokasi -->
+      <div class="sidebar-section" style="padding-bottom:8px;">
+        <h3>Daftar Lokasi</h3>
+      </div>
+      <div class="loc-list" id="locList"></div>
+
+    </div>
+    <!-- END SIDEBAR -->
+
+    <!-- MAP -->
+    <div id="map"></div>
+
+  </div>
+  <!-- END MAIN -->
+
+  <!-- FOOTER -->
+  <div class="bottom-bar">
+    Sumber data: Data survei lapangan &amp; Kehutanan Kota Ternate &mdash;
+    &nbsp;|&nbsp;
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
